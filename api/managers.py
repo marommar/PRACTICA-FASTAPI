@@ -52,7 +52,7 @@ class Tarea(EntidadBase):
 from . import models
 from sqlalchemy.orm import Session
 
-class GestorTareas:
+class NoteManager:
     def __init__(self):
         self.__tareas = []
    

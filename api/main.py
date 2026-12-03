@@ -4,7 +4,7 @@ from fastapi.responses import HTMLResponse, JSONResponse
 from fastapi.exceptions import RequestValidationError
 from fastapi.encoders import jsonable_encoder
 from api import schemas, models
-from api.managers import GestorTareas, Tarea
+from api.managers import NoteManager, Tarea
 from .database import SessionLocal, engine
 from api.database import SessionLocal
 from .managers import GestorTareas, Tarea
@@ -34,7 +34,7 @@ async def validation_exception_handler(request: Request, exc: RequestValidationE
         content={"detail": "Datos de entrada incorrectos", "errores": errores},
     )
 
-gestor = GestorTareas()
+gestor = NoteManager()
 
 @app.get("/", response_class=HTMLResponse)
 def inicio():

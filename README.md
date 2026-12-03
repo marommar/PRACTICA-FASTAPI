@@ -2,11 +2,13 @@
 
 Aplicación web desarrollada en Python con **FastAPI**, **SQLAlchemy** (SQLite) y **Pydantic**, aplicando principios de Programación Orientada a Objetos (abstracción, herencia y encapsulamiento) para la gestión y persistencia de tareas.
 
+La aplicación consiste en una API que permite agendar tareas con título, contenido, fecha límite y estado de finalización (completada o pendiente).
+
 ---
 
 ## Estructura del proyecto
 
-```text
+~~~text
 practica-fastapi/
 ├── api/
 │   ├── __init__.py
@@ -18,5 +20,22 @@ practica-fastapi/
 ├── test_python.py       # Script de pruebas automáticas con requests
 ├── requirements.txt     # Dependencias del proyecto
 └── README.md            # Documentación del proyecto
+~~~
 
-La aplicación consiste en una API que permite agendar tareas con título, contenido, fecha límite y estado de finalización (completada o pendiente).
+
+## Endpoints Disponibles
+
+* **`POST /tareas`** — Crea una nueva tarea tras validar los datos de entrada.
+  * **Respuestas:** `201 Created` | `400 Bad Request`
+
+* **`GET /tareas/{id}`** — Obtiene el detalle de una tarea específica por su ID.
+  * **Respuestas:** `200 OK` | `404 Not Found`
+
+* **`PUT /tareas/{id}/completar`** — Marca una tarea existente como completada.
+  * **Respuestas:** `200 OK` | `404 Not Found`
+
+* **`GET /tareas/caducadas`** — Devuelve el listado de tareas cuya fecha límite ya venció.
+  * **Respuestas:** `200 OK`
+
+* **`DELETE /tareas/{id}`** — Elimina una tarea de la base de datos por su ID.
+  * **Respuestas:** `200 OK` | `404 Not Found`
