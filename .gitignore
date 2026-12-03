@@ -1,0 +1,4 @@
+requests/
+venv/
+__pycache__/ 
+*.db
