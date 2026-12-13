@@ -7,7 +7,7 @@ from api import schemas, models
 from api.managers import NoteManager, Tarea
 from .database import SessionLocal, engine
 from api.database import SessionLocal
-from .managers import GestorTareas, Tarea
+from .managers import NoteManager, Tarea
 import logging
 
 logging.basicConfig(
