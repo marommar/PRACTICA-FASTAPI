@@ -26,7 +26,7 @@ practica-fastapi/
 ## Endpoints Disponibles
 
 * **`POST /tareas`** — Crea una nueva tarea tras validar los datos de entrada.
-  * **Respuestas:** `201 Created` | `400 Bad Request`
+  * **Respuestas:** `201 Created` | `422 Unprocessable Content`
 
 * **`GET /tareas/{id}`** — Obtiene el detalle de una tarea específica por su ID.
   * **Respuestas:** `200 OK` | `404 Not Found`

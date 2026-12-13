@@ -32,10 +32,10 @@ tarea_caducada = {
 }
 respuesta_caducada = requests.post(f"{URL_BASE}/tareas", json=tarea_caducada)
 print("\n2. POST /tareas (caducada) -> Código:", respuesta_caducada.status_code)
-assert respuesta_caducada.status_code == 400
+assert respuesta_caducada.status_code == 422
 
 
-# 3. Enviar una petición con datos incorrectos esperando código 400 (POST)
+# 3. Enviar una petición con datos incorrectos esperando código 422 (POST)
 datos_incorrectos = {
     "titulo": "   ",  # Título vacío (debe fallar)
     "contenido": "Contenido cualquiera",
@@ -44,7 +44,7 @@ datos_incorrectos = {
 
 respuesta_error = requests.post(f"{URL_BASE}/tareas", json=datos_incorrectos)
 print("\n3. POST /tareas (datos inválidos) -> Código:", respuesta_error.status_code)
-assert respuesta_error.status_code == 400
+assert respuesta_error.status_code == 422
 
 
 # 4. Obtener la tarea creada por su ID y comprobar sus datos (GET)

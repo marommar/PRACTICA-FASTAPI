@@ -7,7 +7,6 @@ from api import schemas, models
 from api.managers import NoteManager, Tarea
 from .database import SessionLocal, engine
 from api.database import SessionLocal
-from .managers import NoteManager, Tarea
 import logging
 
 logging.basicConfig(
@@ -28,9 +27,9 @@ app = FastAPI(
 @app.exception_handler(RequestValidationError)
 async def validation_exception_handler(request: Request, exc: RequestValidationError):
     errores = jsonable_encoder(exc.errors())
-    logger.warning(f"Error de validación (400) en {request.method} {request.url.path}: {errores}")
+    logger.warning(f"Error de validación (422) en {request.method} {request.url.path}: {errores}")
     return JSONResponse(
-        status_code=400,
+        status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
         content={"detail": "Datos de entrada incorrectos", "errores": errores},
     )
 
