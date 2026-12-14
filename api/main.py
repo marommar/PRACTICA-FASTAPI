@@ -16,7 +16,7 @@ logging.basicConfig(
 logger = logging.getLogger(__name__)
 
 models.Base.metadata.create_all(bind=engine)
-logger.info("Base de datos SQLite inicializada y tablas verificadas.")
+logger.info("Base de datos PostgreSQL inicializada y tablas verificadas.")
 
 app = FastAPI(
     title="Practica gestion de tareas con FastAPI",
