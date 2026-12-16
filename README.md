@@ -1,6 +1,6 @@
 # API de Gestión de Tareas con FastAPI
 
-Aplicación web desarrollada en Python con **FastAPI**, **SQLAlchemy** (SQLite) y **Pydantic**, aplicando principios de Programación Orientada a Objetos (abstracción, herencia y encapsulamiento) para la gestión y persistencia de tareas.
+Aplicación web desarrollada en Python con **FastAPI**, **SQLAlchemy** (PostgreSQL) y **Pydantic**, aplicando principios de Programación Orientada a Objetos (abstracción, herencia y encapsulamiento) para la gestión y persistencia de tareas, con contenedores Docker, que contienen a su vez a la API y a la base de datos, el volumen que almacena los datos de la base de datos y ambas imagenes compartiendo una misma red.
 
 La aplicación consiste en una API que permite agendar tareas con título, contenido, fecha límite y estado de finalización (completada o pendiente).
 
@@ -19,6 +19,8 @@ practica-fastapi/
 │   └── main.py          # Endpoints de la API, logs y manejo de excepciones
 ├── test_python.py       # Script de pruebas automáticas con requests
 ├── requirements.txt     # Dependencias del proyecto
+├── Dockerfile           # Instrucciones para construir la imagen Docker de la API
+├── docker-compose.yml   # Configuración para orquestar la API y la base de datos
 └── README.md            # Documentación del proyecto
 ~~~
 
